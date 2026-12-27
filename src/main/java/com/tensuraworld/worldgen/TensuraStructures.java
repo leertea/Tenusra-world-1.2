@@ -66,12 +66,8 @@ final class TensuraStructures {
         return false;
     }
 
-    private static Holder.Reference<StructureSet> make(String name, StructureSet value) {
-        ResourceKey<StructureSet> key =
-                ResourceKey.create(Registries.STRUCTURE_SET, ResourceLocation.fromNamespaceAndPath(TensuraWorldMod.MOD_ID, name));
-        Holder.Reference<StructureSet> ref = Holder.Reference.createStandAlone(OWNER, key);
-        ref.bindValue(value);
-        return ref;
+        private static Holder.Reference<StructureSet> make(StructureSet value) {
+        return Holder.Reference.createIntrusive(OWNER, value);
     }
 
     static HolderLookup<StructureSet> wrap(HolderLookup<StructureSet> base) {
@@ -92,7 +88,7 @@ final class TensuraStructures {
                 foundLabyrinth = true;
                 LOGGER.info("Tensura World: labyrinth structure set {} only spawns at the gate now", id);
                 if (!gate.isEmpty()) {
-                    extra.add(make("gate_" + extra.size(), new StructureSet(ref.value().structures(), new SitePlacement(gate))));
+                   extra.add(make(new StructureSet(ref.value().structures(), new SitePlacement(gate))));
                 }
                 continue;
             }
@@ -100,7 +96,7 @@ final class TensuraStructures {
             if (!dwarfAdded && !dwarf.isEmpty() && matches(ref, "dwarf_village")) {
                 dwarfAdded = true;
                 LOGGER.info("Tensura World: dwarf village set {} also spawns in {} city spots", id, dwarf.size());
-                extra.add(make("dwarf_city", new StructureSet(ref.value().structures(), new SitePlacement(dwarf))));
+               extra.add(make(new StructureSet(ref.value().structures(), new SitePlacement(dwarf))));
             }
         }
         labyrinthFound = foundLabyrinth;
@@ -126,7 +122,7 @@ final class TensuraStructures {
 
             @Override
             public Optional<Holder.Reference<StructureSet>> get(ResourceKey<StructureSet> key) {
-                return result.stream().filter(r -> r.key().equals(key)).findFirst();
+                return keep.stream().filter(r -> r.key().equals(key)).findFirst();
             }
 
             @Override

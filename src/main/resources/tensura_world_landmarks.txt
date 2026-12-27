@@ -1,0 +1,27 @@
+# type x z seed  (made by tools/gen_landmarks.py)
+veldora -996 -1389 1000
+elf_village -8496 4861 8919
+castle_west -11830 194 16838
+castle_east 7545 -8972 24757
+labyrinth_gate -20580 9444 32676
+dwarf_zone -3321 -5917 4000 520 660
+dwarf_zone -3493 -4745 4001 400 360
+dwarf_zone -1338 -5297 4002 660 430
+dwarf_pad -3321 -5917 5000
+dwarf_pad -3361 -6437 5001
+dwarf_pad -3361 -5397 5002
+dwarf_pad -2961 -6157 5003
+dwarf_pad -2961 -5677 5004
+dwarf_pad -3681 -6157 5005
+dwarf_pad -3493 -4745 5100
+dwarf_pad -3773 -4865 5101
+dwarf_pad -3213 -4865 5102
+dwarf_pad -3653 -4505 5103
+dwarf_pad -1338 -5297 5200
+dwarf_pad -1858 -5337 5201
+dwarf_pad -818 -5337 5202
+dwarf_pad -1618 -5017 5203
+dwarf_pad -1058 -5017 5204
+dwarf_pad -1578 -5577 5205
+dwarf_pad -1098 -5577 5206
+dwarf_pad -1338 -4977 5207
